@@ -5,7 +5,7 @@ A sourced reference site on Patrick J. Buchanan. Plain HTML, CSS and JavaScript 
 ## Files
 
 - `index.html` is the home page. `videos.js` lists its videos and `hero.js` plays them through the VHS filter.
-- `photo.js` pixelates the photo and book covers on the home page and makes them glitch now and then.
+- `photo.js` gives the photo, book covers, logos and stars their VHS look and movement.
 - `books.js` turns the three books on the home page.
 - `about.html`, `biography.html`, `speeches.html`, `books.html` and `writings.html` are the other pages.
 - `styles.css` is the look of every page. `site.js` adds the film grain and the scroll effect.
@@ -24,7 +24,7 @@ Each page loads these with a tag such as `styles.css?v=1a2b3c4d`. Change the tag
 
 ## Adding a speech, book or writing
 
-Copy an `<article class="entry">` block on that page, paste it in date order, and change the details.
+Copy an `<article>` block on that page, paste it in date order, and change the details.
 
 ## Viewing it on your computer
 
