@@ -13,10 +13,10 @@ A sourced reference site on Patrick J. Buchanan. Plain HTML, CSS and JavaScript 
 
 ## Adding a video
 
-1. Trim it, remove the sound, and save it as an `.mp4` in `video/`, with a still from it as a `.jpg`. Keep it under about 10 MB.
-2. In `videos.js`, copy the block, paste it after the last one with a comma between them, and change the details. `end` is the second at which it starts to fade out.
+1. Trim it and save it as an `.mp4` in `video/`, with a still from it as a `.jpg`. Keep it under about 10 MB.
+2. In `videos.js`, copy the block, paste it after the last one with a comma between them, and change the details. `end` is the second at which it starts to glitch out.
 
-Videos play in order, each fading into the next, then start over.
+Videos play in order, each glitching into the next, then start over.
 
 ## After editing styles.css or a .js file
 

@@ -1,4 +1,4 @@
-/* Plays the videos in videos.js, one fading into the next, through a VHS-style filter.
+/* Plays the videos in videos.js, one glitching into the next, through a VHS-style filter.
    If the browser has no WebGL, the plain video shows instead with softened edges. */
 (function () {
   var hero = document.querySelector(".hero"), list = window.HERO_VIDEOS || [];
@@ -6,7 +6,10 @@
   var canvas = hero.querySelector("canvas"), video = hero.querySelector("video"),
       caption = hero.querySelector(".hero-caption"), button = hero.querySelector(".hero-toggle");
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var FADE = 1.4, GAP = 0.7;            // seconds
+  var FADE = 0.9, GAP = 0.6;            // seconds to glitch in or out, and the pause between
+  var calm = still;                      // reduced motion: plain fades, no glitches
+  var sound = hero.querySelector(".hero-sound"), loud = false;     // always starts silent
+  var patches = new Float32Array(16), shifts = new Float32Array(4), nextSlip = 0, slipEnd = 0, slipStep = 0;
   var i = 0, fade = 0, phase = "wait", gap = 0, onscreen = true, userPaused = still, poster = null, last = 0;
 
   var gl = null, tex, U = {};
@@ -14,7 +17,7 @@
 
   var FRAG = [
     "precision highp float;",
-    "uniform sampler2D tex; uniform vec2 res, vres, focus; uniform float t, fade;",
+    "uniform sampler2D tex; uniform vec2 res, vres, focus; uniform float t, fade, calm; uniform vec4 patch_[4]; uniform float shift_[4];",
     "float h(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }",
     "float soft(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);",
     "  return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y); }",
@@ -31,25 +34,36 @@
     "  d+=(haze-.5)*.42*(1.-smoothstep(.55,1.,d));",
     // each scan line frays a little differently at the ends
     "  d+=(h(vec2(line,f))-.5)*.10*smoothstep(0.,1.,q.x);",
-    // out-of-focus toward the edges and while fading
-    "  float edge=smoothstep(.02,.72,d);",
-    "  float away=1.-min(edge,smoothstep(0.,1.,fade));",
-    "  float keep=edge*smoothstep(haze*.45,haze*.45+.55,fade);",
+    // out-of-focus toward the edges
+    "  float edge=smoothstep(.02,.72,d), away=1.-edge;",
+    // coming and going: the picture breaks into blocks that slide into place (or out of it).
+    // Each block mostly switches once, so it breaks up without strobing.
+    "  float g=(1.-fade)*(1.-calm), k=floor(t*11.);",
+    "  float row=floor(uv.y*11.+h(vec2(3.,floor(t*1.3)))*2.), thin=floor(uv.y*44.);",
+    "  vec2 cell=vec2(floor(uv.x*4.+h(vec2(row,7.))*4.),row);",
+    "  float gate=h(cell+11.)*.42+h(vec2(thin,5.))*.23+h(cell+k*.31)*.35;",
+    "  float keep=edge*mix(step(gate,fade*1.02-.01),fade,calm);",
+    "  float move=((h(vec2(row,k+3.))-.5)*.45*step(.3,h(vec2(row,k+8.)))+(h(vec2(thin,k))-.5)*.10)*g;",
+    "  float split=g*.016;",
+    // now and then, a few patches slip sideways and snap back
+    "  for(int i=0;i<4;i++){ vec4 r=patch_[i];",
+    "    if(uv.x>r.x&&uv.x<r.x+r.z&&uv.y>r.y&&uv.y<r.y+r.w){ move+=shift_[i]; split+=abs(shift_[i])*.16; } }",
     // static eats into the soft part, so it dissolves instead of just dimming
     "  keep=clamp(keep+(grain-.5)*1.1*keep*(1.-keep)*2.,0.,1.);",
     // tape wobble
-    "  vec2 p=uv; p.x+=(h(vec2(floor(px.y/3.),f))-.5)*(.0018+.006*away)+sin(uv.y*9.+t*1.7)*.0007;",
+    "  vec2 p=uv; p.x+=move+(h(vec2(floor(px.y/3.),f))-.5)*(.0018+.006*away)+sin(uv.y*9.+t*1.7)*.0007;",
     // colour bleeds sideways, brightness stays sharp
     "  float r=.022*away*away; vec2 o=vec2(r,r*res.x/res.y);",
     "  vec3 a=(at(p)*2.+at(p+o*vec2(.7,.7))+at(p+o*vec2(-.7,.7))+at(p+o*vec2(.7,-.7))+at(p-o*vec2(.7,.7))+at(p+vec2(o.x,0.))+at(p-vec2(o.x,0.))+at(p+vec2(0.,o.y))+at(p-vec2(0.,o.y)))/10.;",
     "  vec3 L=vec3(.299,.587,.114); float y=dot(a,L);",
     "  vec3 b=(at(p+vec2(.005,0.))+at(p+vec2(.010,.001))+at(p-vec2(.003,0.)))/3.;",
     "  vec3 col=y+(b-dot(b,L))*1.12;",
-    "  float sh=.5*(1.-away);",
-    "  col.r=mix(col.r,at(p+vec2(.0035,0.)).r,sh); col.b=mix(col.b,at(p-vec2(.0035,0.)).b,sh);",
+    "  float sh=.5*(1.-away)+.35*smoothstep(0.,.006,split); split+=.0035;",
+    "  col.r=mix(col.r,at(p+vec2(split,0.)).r,sh); col.b=mix(col.b,at(p-vec2(split,0.)).b,sh);",
     "  col=mix(col,vec3(.045,.10,.23)+col*.86,.45);",
     "  col*=.93+.07*sin(px.y*3.14159/1.5);",
     "  col+=(grain-.5)*(.17+.16*away);",
+    "  col+=g*step(.982,h(vec2(floor(px.x/(res.x*.03)),thin+k)))*.3;",
     "  gl_FragColor=vec4(clamp(col,0.,1.),keep);",
     "}"
   ].join("\n");
@@ -70,7 +84,8 @@
     tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
     [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]
       .forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); });
-    ["res", "vres", "focus", "t", "fade"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    ["res", "vres", "focus", "t", "fade", "calm"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    U.patch = gl.getUniformLocation(pr, "patch_"); U.shift = gl.getUniformLocation(pr, "shift_");
   }
   function plain() { gl = null; hero.classList.add("hero-plain"); }
   if (gl) { try { setup(); } catch (e) { plain(); } } else plain();
@@ -94,14 +109,15 @@
     gl.uniform2f(U.vres, src.videoWidth || src.naturalWidth, src.videoHeight || src.naturalHeight);
     gl.uniform2f(U.focus, (c.focus || [.5, .4])[0], (c.focus || [.5, .4])[1]);
     gl.uniform1f(U.t, still ? 2 : (now / 1000) % 600);
-    gl.uniform1f(U.fade, fade);
+    gl.uniform1f(U.fade, fade); gl.uniform1f(U.calm, calm ? 1 : 0);
+    gl.uniform4fv(U.patch, patches); gl.uniform1fv(U.shift, shifts);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
   function load(n) {
     i = n % list.length;
     var c = list[i];
-    fade = 0; phase = "wait"; poster = null;
+    fade = 0; phase = "wait"; poster = null; label();
     var im = new Image(); im.onload = function () { poster = im; }; im.src = c.poster;
     caption.textContent = c.caption || "";
     if (video.getAttribute("src") !== c.src) { video.src = c.src; video.poster = c.poster; }
@@ -112,11 +128,38 @@
     if (video.readyState >= 1) begin(); else video.addEventListener("loadedmetadata", begin, { once: true });
   }
   function play() {
-    video.muted = true;
+    video.muted = !loud;
     var p = video.play();
-    if (p) p.catch(function () { userPaused = true; label(); });   // browser refused autoplay
+    if (p) p.catch(function (e) {
+      if (e && e.name === "AbortError") return;          // paused again before it began
+      if (loud) { loud = false; label(); play(); }       // browser refused sound: carry on silently
+      else { userPaused = true; label(); }               // browser refused autoplay
+    });
   }
-  function label() { button.textContent = userPaused ? "Play video" : "Pause video"; }
+  function label() {
+    button.textContent = userPaused ? "Play video" : "Pause video";
+    sound.setAttribute("aria-pressed", loud); sound.title = loud ? "Turn sound off" : "Turn sound on";
+    sound.hidden = list[i].sound === false;
+  }
+  sound.addEventListener("click", function () {
+    loud = !loud; video.muted = !loud;
+    if (loud && userPaused) { userPaused = false; still = false; play(); }
+    label();
+  });
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function slip(now) {
+    if (calm || phase !== "on" || fade < 1) { shifts.fill(0); nextSlip = now + rnd(1500, 4000); return; }
+    if (now > nextSlip) { slipEnd = now + rnd(250, 480); nextSlip = slipEnd + rnd(2800, 6500); slipStep = 0; }
+    if (now >= slipEnd) { shifts.fill(0); return; }
+    if (now < slipStep) return;
+    slipStep = now + rnd(70, 140);
+    for (var q = 0; q < 4; q++) {
+      var wide = Math.random() < .4;
+      patches.set([wide ? 0 : rnd(.05, .6), rnd(.05, .85), wide ? 1 : rnd(.18, .45), rnd(.02, .12)], q * 4);
+      shifts[q] = q < 2 || Math.random() < .5 ? rnd(.015, .06) * (Math.random() < .5 ? -1 : 1) : 0;
+    }
+  }
   button.addEventListener("click", function () {
     userPaused = !userPaused; if (userPaused) video.pause(); else { still = false; play(); } label();
   });
@@ -138,7 +181,7 @@
       fade = Math.max(0, fade - dt / FADE);
       if (fade === 0) { phase = "gap"; gap = 0; video.pause(); }
     } else if (phase === "gap") { gap += dt; if (gap >= GAP) load(i + 1); }
-    draw(now);
+    slip(now); draw(now);
   }
   if ("IntersectionObserver" in window) new IntersectionObserver(function (e) {
     onscreen = e[0].isIntersecting;
