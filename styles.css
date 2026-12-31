@@ -1,0 +1,102 @@
+@font-face{font-family:Besley;src:url(fonts/besley-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Besley;src:url(fonts/besley-latin-wght-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(fonts/libre-franklin-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(fonts/libre-franklin-latin-wght-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+:root{--navy:#0b1d42;--deep:#071430;--sign:#1d4a9e;--line:#34508a;--white:#fff;--soft:#d3dcee;--red:#d8283b;--bar:4.25rem;--gut:clamp(1.1rem,5vw,4.5rem)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 1rem);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:var(--white);font:400 1.0625rem/1.65 "Libre Franklin",Arial,sans-serif;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{font-family:Besley,Georgia,serif;font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0 0 1.1em;max-width:68ch}
+a{color:var(--white);text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:4px}
+:focus-visible{outline:3px solid var(--white);outline-offset:4px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:.7rem 1rem;z-index:50}
+.skip:focus{left:0}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:.4rem 2rem;min-height:var(--bar);padding:0 var(--gut);background:var(--deep);border-bottom:3px solid var(--red)}
+.brand{display:flex;align-items:center;gap:.8rem;font:800 1.3rem/1 Besley,Georgia,serif;text-decoration:none;white-space:nowrap}
+.brand img{width:2.9rem;height:2.72rem}
+.bar nav{display:flex;flex-wrap:wrap;gap:0 .2rem}
+.bar nav a{padding:.75rem .7rem;font-weight:600;font-size:.98rem;text-decoration:none;white-space:nowrap}
+.bar nav a:hover,.bar nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:.4em}
+
+/* home: the video */
+.hero{position:relative;height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));min-height:26rem;background:var(--navy);overflow:hidden}
+.hero canvas,.hero video{position:absolute;inset:1.2rem var(--hx,2.5vw) 4.2rem;width:calc(100% - 2*var(--hx,2.5vw));height:calc(100% - 5.4rem)}
+.hero video{object-fit:cover;object-position:50% 30%;opacity:0}
+.hero-plain canvas{display:none}
+.hero-plain video{-webkit-mask:radial-gradient(closest-side,#000 82%,transparent);mask:radial-gradient(closest-side,#000 82%,transparent)}
+.hero-foot{position:absolute;left:var(--gut);right:var(--gut);bottom:.7rem;min-height:2.75rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.95rem}
+.hero-caption{margin:0;color:var(--soft)}
+.hero-foot div{display:flex;gap:1.2rem;align-items:center;white-space:nowrap}
+.hero-toggle{font:600 .95rem "Libre Franklin",Arial,sans-serif;color:#fff;background:none;border:0;padding:.7rem 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.2em}
+
+/* sections */
+.wrap{padding:clamp(3rem,8vw,6.5rem) var(--gut);max-width:84rem;margin:0 auto}
+.band{background:var(--deep)}
+.lede h1{font-size:clamp(2.4rem,6.4vw,5.2rem);letter-spacing:-.02em;max-width:15ch;margin-bottom:1.6rem}
+.lede p{font-size:clamp(1.1rem,1.6vw,1.3rem)}
+.wrap h2{font-size:clamp(1.8rem,3.6vw,2.9rem);margin-bottom:1.6rem}
+.doors{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.doors a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:.3rem 2rem;align-items:baseline;padding:1.5rem 0;border-bottom:1px solid var(--line);text-decoration:none}
+.doors strong{font:800 clamp(1.6rem,3.4vw,2.7rem)/1.1 Besley,Georgia,serif}
+.doors a:hover strong{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:4px;text-underline-offset:.16em}
+.doors span{color:var(--soft)}
+.years{list-style:none;margin:0;padding:0}
+.years li{display:grid;grid-template-columns:minmax(5.5rem,11rem) 1fr;gap:1.5rem;padding:1rem 0;border-top:1px solid var(--line)}
+.years b{font:800 clamp(1.4rem,2.6vw,2.1rem)/1.15 Besley,Georgia,serif}
+.years p{margin:0}
+
+/* reading pages */
+.page{padding:clamp(2.5rem,6vw,5rem) var(--gut) 5rem;max-width:84rem;margin:0 auto}
+.page>h1{font-size:clamp(2.5rem,7vw,5rem);letter-spacing:-.02em;margin-bottom:1.3rem}
+.page>.intro{font-size:1.2rem;max-width:62ch;margin-bottom:3rem}
+.cols{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:clamp(2rem,6vw,6rem)}
+.toc{position:sticky;top:calc(var(--bar) + 1.5rem);align-self:start}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:.45rem 0;text-decoration:none;color:var(--soft)}
+.toc a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--red)}
+.prose section{margin-bottom:3.5rem}
+.prose h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:1rem}
+.prose ul{padding-left:1.2rem;max-width:66ch}
+.prose li{margin-bottom:.5em}
+sup{line-height:0;font-size:.72em}
+sup a{padding:.3em .15em;text-decoration:none;color:var(--soft)}
+sup a:hover{text-decoration:underline}
+.refs{font-size:.95rem;color:var(--soft)}
+.refs li{overflow-wrap:anywhere}
+.entry{display:grid;grid-template-columns:minmax(6rem,11rem) minmax(0,1fr);gap:.4rem clamp(1rem,4vw,3.5rem);padding:2rem 0;border-top:1px solid var(--line)}
+.entry .when{font:800 clamp(1.3rem,2.4vw,1.9rem)/1.2 Besley,Georgia,serif}
+.entry .when small{display:block;font:500 .95rem/1.4 "Libre Franklin",Arial,sans-serif;color:var(--soft)}
+.entry h2,.entry h3{font-size:clamp(1.35rem,2.3vw,1.8rem);margin-bottom:.35rem;max-width:32ch}
+.entry .where{color:var(--soft);margin-bottom:.7rem}
+.entry p:last-child{margin-bottom:0}
+.links a{margin-right:1.4rem;display:inline-block;padding:.3rem 0}
+.group{margin:3.5rem 0 1rem;font-size:clamp(1.6rem,3vw,2.3rem)}
+footer{background:var(--deep);border-top:1px solid var(--line);padding:2.5rem var(--gut);font-size:.95rem;color:var(--soft)}
+footer p{max-width:75ch;margin:0 0 .5rem}
+
+/* VHS film over everything */
+.grain{position:fixed;inset:-200px;z-index:40;pointer-events:none;opacity:.42;mix-blend-mode:overlay;animation:grain .8s steps(1) infinite}
+body::after{content:"";position:fixed;inset:0;z-index:41;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px)}
+@keyframes grain{0%{transform:translate(0,0)}12%{transform:translate(-70px,40px)}25%{transform:translate(50px,-90px)}37%{transform:translate(-30px,80px)}50%{transform:translate(90px,20px)}62%{transform:translate(-90px,-50px)}75%{transform:translate(30px,60px)}87%{transform:translate(-50px,-20px)}}
+.down{opacity:0;transform:translateY(2.2rem)}
+.down.up{opacity:1;transform:none;transition:opacity .7s ease-out,transform .7s cubic-bezier(.2,.7,.2,1)}
+
+@media (max-width:68rem){
+  :root{--bar:6.4rem;--hx:0px}
+  .bar{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding-top:.5rem}
+  .bar nav{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 2*var(--gut));margin:0 calc(-1*var(--gut));padding:0 calc(var(--gut) - .7rem);scrollbar-width:none}
+  .cols{grid-template-columns:1fr}.toc{position:static}
+}
+@media (max-width:40rem){
+  :root{--bar:8.2rem}.bar{position:relative}.bar nav{flex-wrap:wrap;padding:0 calc(var(--gut) - .6rem)}.bar nav a{padding:.6rem;font-size:.92rem}
+  .doors a,.entry{grid-template-columns:1fr}
+  .years li{grid-template-columns:4.6rem 1fr;gap:1rem}
+  .hero-foot{font-size:.82rem}.hero-toggle{font-size:.86rem}.hero-foot .more{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain{animation:none}}
+@media print{.grain,body::after,.bar nav{display:none}body{background:#fff;color:#000}}
