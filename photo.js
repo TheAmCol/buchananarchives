@@ -16,7 +16,7 @@ document.querySelectorAll(".still").forEach(function (box) {
     "float h(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }",
     "float soft(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);",
     "  return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y); }",
-    // a little spare room above and to the left, so the fuzz does not eat the rifle
+    // a little spare room above and to the left, so the fuzz does not eat the picture
     "vec3 at(vec2 p){ p=(p-pad)/(1.-pad);",
     "  p=(floor(p*cells)+.5)/cells;",
     "  return texture2D(tex, clamp(p,.004,.996)).rgb; }",
@@ -38,7 +38,7 @@ document.querySelectorAll(".still").forEach(function (box) {
     "  c=mix(c,vec3(.045,.10,.23)+c*.80,.5);",
     "  c*=.93+.07*sin(px.y*3.14159/1.5); c+=(grain-.5)*.15;",
     // darker where the heading crosses it: the right side, or the foot on phones
-    "  float under=mix(smoothstep(.70,.86,uv.x),smoothstep(.76,.92,uv.y),below);",
+    "  float under=mix(smoothstep(.70,.82,uv.x),smoothstep(.76,.92,uv.y),below);",
     "  c=mix(c,vec3(.043,.114,.259),under*shade);",
     "  gl_FragColor=vec4(clamp(c,0.,1.),keep);",
     "}"].join("\n");
@@ -65,9 +65,9 @@ document.querySelectorAll(".still").forEach(function (box) {
   }
   function draw(now) {
     gl.uniform2f(U.res, canvas.width, canvas.height); gl.uniform1f(U.t, calm ? 2 : (now / 1000) % 600);
-    gl.uniform2f(U.cells, cover ? 230 : 170, cover ? 345 : 164);   // the pixels: lower numbers are chunkier
-    gl.uniform2f(U.pad, cover ? 0 : .05, cover ? 0 : .09);
-    gl.uniform1f(U.band, cover ? .028 : .17); gl.uniform1f(U.shade, cover ? 0 : .74);
+    gl.uniform2f(U.cells, cover ? 230 : 270, cover ? 345 : 180);   // the pixels: lower numbers are chunkier
+    gl.uniform2f(U.pad, cover ? 0 : .025, cover ? 0 : .045);
+    gl.uniform1f(U.band, cover ? .028 : .10); gl.uniform1f(U.shade, cover ? 0 : .6);
     gl.uniform1f(U.below, innerWidth <= 640 ? 1 : 0);
     gl.uniform4fv(U.patch, patches); gl.uniform1fv(U.shift, shifts);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
