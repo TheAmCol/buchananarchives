@@ -6,8 +6,9 @@ An independent archive on Patrick J. Buchanan. Plain HTML, CSS and JavaScript wi
 
 - `index.html` is the home page. `videos.js` lists its videos and `hero.js` plays them through the VHS filter.
 - `photo.js` gives the photo, book covers, logos and stars their VHS look and movement.
+- `bars.js` plays the convention hall video behind the highlighted section on the home page.
 - `books.js` turns the three books on the home page.
-- `about.html`, `biography.html`, `speeches.html`, `books.html` and `writings.html` are the other pages.
+- `about.html`, `biography.html`, `speeches.html`, `books.html`, `writings.html` and `on-buchanan.html` are the other pages.
 - `styles.css` is the look of every page. `site.js` adds the film grain and the scroll effect.
 - `images/logo.svg` is the logo in the top bar and `images/icon.svg` is the browser tab icon.
 
