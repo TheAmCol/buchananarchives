@@ -6,7 +6,7 @@ document.querySelectorAll(".still").forEach(function (box) {
   var cover = box.classList.contains("cover");
   var img = box.querySelector("img"), canvas = document.createElement("canvas");
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  canvas.setAttribute("aria-hidden", "true");
+  if (img.alt) { canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", img.alt); } else canvas.setAttribute("aria-hidden", "true");
   var gl = null; try { gl = canvas.getContext("webgl", { premultipliedAlpha: false, antialias: false }); } catch (e) {}
   if (!gl) return;
 
@@ -94,8 +94,13 @@ document.querySelectorAll(".still").forEach(function (box) {
       ["below", "shade", "band", "pad", "cells"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
       Object.assign(U, { res: gl.getUniformLocation(pr, "res"), t: gl.getUniformLocation(pr, "t"), patch: gl.getUniformLocation(pr, "patch_"), shift: gl.getUniformLocation(pr, "shift_") });
     } catch (e) { return; }              // e.g. page opened straight from disk
+    // Layout is set here as well as in styles.css, so the picture can never show twice or at full size
+    // if a browser is still holding an older stylesheet.
+    box.style.position = "relative"; box.style.overflow = "hidden";
+    canvas.style.cssText = "position:absolute;top:0;left:0;width:100%;height:100%";
+    img.style.visibility = "hidden";
     box.appendChild(canvas); box.classList.add("on");
-    canvas.addEventListener("webglcontextlost", function () { canvas.remove(); box.classList.remove("on"); seen = false; });
+    canvas.addEventListener("webglcontextlost", function () { canvas.remove(); img.style.visibility = ""; box.classList.remove("on"); seen = false; });
     addEventListener("resize", size); size();
     if (calm) return;
     if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(box); else seen = true;

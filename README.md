@@ -17,6 +17,10 @@ A sourced reference site on Patrick J. Buchanan. Plain HTML, CSS and JavaScript 
 
 Videos play in order, each fading into the next, then start over.
 
+## After editing styles.css or a .js file
+
+Each page loads these with a tag such as `styles.css?v=1a2b3c4d`. Change the tag on every page that uses the file, so browsers fetch the new copy instead of a saved one.
+
 ## Adding a speech, book or writing
 
 Copy an `<article class="entry">` block on that page, paste it in date order, and change the details.
