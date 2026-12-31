@@ -1,4 +1,4 @@
-# Buchanan Compository
+# The Pat Buchanan Archives
 
 A sourced reference site on Patrick J. Buchanan. Plain HTML, CSS and JavaScript with no build step: GitHub Pages serves these files as they are.
 

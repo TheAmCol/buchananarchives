@@ -44,7 +44,8 @@ a:hover{text-decoration-thickness:4px}
 .still img{-webkit-mask:radial-gradient(closest-side,#000 80%,transparent);mask:radial-gradient(closest-side,#000 80%,transparent)}
 .still.on img{visibility:hidden}
 .words{position:relative;z-index:1;margin-left:clamp(-5.5rem,-6vw,-2rem);text-shadow:0 0 .5em var(--navy),0 0 .18em var(--navy)}
-.lede h1{font-size:clamp(2.3rem,4.9vw,4.4rem);letter-spacing:-.02em;margin-bottom:1.4rem}
+.lede h1 span{display:block;white-space:nowrap}
+.lede h1{font-size:clamp(1.8rem,4.1vw,3.9rem);letter-spacing:-.02em;margin-bottom:1.4rem}
 .lede p{font-size:clamp(1.1rem,1.6vw,1.3rem);max-width:44ch;margin-left:clamp(2rem,6vw,5.5rem)}
 .wrap h2{font-size:clamp(1.8rem,3.6vw,2.9rem);margin-bottom:1.6rem}
 .cover img{-webkit-mask:none;mask:none}
@@ -94,16 +95,17 @@ footer p{max-width:75ch;margin:0 0 .5rem}
 body::after{content:"";position:fixed;inset:0;z-index:41;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px)}
 @keyframes grain{0%{transform:translate(0,0)}12%{transform:translate(-70px,40px)}25%{transform:translate(50px,-90px)}37%{transform:translate(-30px,80px)}50%{transform:translate(90px,20px)}62%{transform:translate(-90px,-50px)}75%{transform:translate(30px,60px)}87%{transform:translate(-50px,-20px)}}
 .down{opacity:0;transform:translateY(2.2rem)}
+.down[data-rise=fade]{transform:none}
 .down.up{opacity:1;transform:none;transition:opacity .7s ease-out,transform .7s cubic-bezier(.2,.7,.2,1)}
 
-@media (max-width:68rem){
+@media (max-width:75rem){
   :root{--bar:6.4rem;--hx:0px}
   .bar{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding-top:.5rem}
   .bar nav{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 2*var(--gut));margin:0 calc(-1*var(--gut));padding:0 calc(var(--gut) - .7rem);scrollbar-width:none}
   .cols{grid-template-columns:1fr}.toc{position:static}
 }
 @media (max-width:40rem){
-  :root{--bar:8.8rem}.brand{font-size:1.18rem;gap:.65rem}.brand img{width:4.05rem;height:2.7rem}.bar{position:relative}.bar nav{flex-wrap:wrap;padding:0 calc(var(--gut) - .6rem)}.bar nav a{padding:.6rem;font-size:.92rem}
+  :root{--bar:8.8rem}.brand{font-size:clamp(.8rem,4.2vw,1.15rem);gap:.6rem}.lede h1{font-size:clamp(1.3rem,7.3vw,3rem)}.brand img{width:4.05rem;height:2.7rem}.bar{position:relative}.bar nav{flex-wrap:wrap;padding:0 calc(var(--gut) - .6rem)}.bar nav a{padding:.6rem;font-size:.92rem}
   .doors a,.entry,.lede{grid-template-columns:1fr}
   .reads{grid-template-columns:1fr;gap:3rem}.reads .cover{max-width:19rem}
   .lede .still{margin:0 -.6rem}.words{margin:-3.2rem 0 0}.lede p{margin-left:0}

@@ -67,7 +67,7 @@ document.querySelectorAll(".still").forEach(function (box) {
     gl.uniform2f(U.res, canvas.width, canvas.height); gl.uniform1f(U.t, calm ? 2 : (now / 1000) % 600);
     gl.uniform2f(U.cells, cover ? 230 : 170, cover ? 345 : 164);   // the pixels: lower numbers are chunkier
     gl.uniform2f(U.pad, cover ? 0 : .05, cover ? 0 : .09);
-    gl.uniform1f(U.band, cover ? .075 : .17); gl.uniform1f(U.shade, cover ? 0 : .74);
+    gl.uniform1f(U.band, cover ? .028 : .17); gl.uniform1f(U.shade, cover ? 0 : .74);
     gl.uniform1f(U.below, innerWidth <= 640 ? 1 : 0);
     gl.uniform4fv(U.patch, patches); gl.uniform1fv(U.shift, shifts);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
