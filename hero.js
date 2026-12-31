@@ -14,39 +14,42 @@
 
   var FRAG = [
     "precision highp float;",
-    "uniform sampler2D tex; uniform vec2 res, vres, focus; uniform float t, fade, block;",
+    "uniform sampler2D tex; uniform vec2 res, vres, focus; uniform float t, fade;",
     "float h(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }",
+    "float soft(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);",
+    "  return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y); }",
     "vec2 cover(vec2 p){ float a=res.x/res.y, b=vres.x/vres.y; vec2 s=a>b?vec2(1.,b/a):vec2(a/b,1.); return (1.-s)*focus+p*s; }",
     "vec3 at(vec2 p){ return texture2D(tex, clamp(cover(p),.002,.998)).rgb; }",
     "void main(){",
     "  vec2 px=vec2(gl_FragCoord.x, res.y-gl_FragCoord.y), uv=px/res;",
-    "  float f=floor(t*12.);",
-    // how far this square is from the edge of the picture
-    "  vec2 cell=floor(px/block), c=(cell+.5)*block;",
-    "  float band=min(res.x,res.y)*.15;",
-    "  float d=min(min(c.x,res.x-c.x),min(c.y,res.y-c.y))/band;",
-    "  float n=mix(h(cell+7.),h(cell+f*.37+3.),.3);",
-    // squares near the edge drop out; the whole picture also breaks up while fading
-    "  float keep=smoothstep(n-.12,n+.12,d*1.15-.1);",
-    "  keep*=smoothstep(n*.7,n*.7+.3,fade);",
-    // blocky near the edges, and while fading
-    "  float mosaic=max(1.-smoothstep(.5,1.5,d+(n-.5)*.7), 1.-smoothstep(.3,.95,fade+(n-.5)*.3));",
-    "  vec2 p=mix(uv,c/res,step(.5,mosaic));",
-    // tape wobble, one rolling tracking band, torn lines at the foot
-    "  float line=floor(px.y/3.);",
-    "  p.x+=(h(vec2(line,f))-.5)*.0018+sin(uv.y*9.+t*1.7)*.0007;",
-    "  float roll=fract(t*.075), tb=smoothstep(.035,0.,abs(uv.y-roll*1.3+.15));",
-    "  p.x+=tb*(h(vec2(line,f+9.))-.5)*.035;",
-    "  float foot=smoothstep(.955,1.,uv.y); p.x+=foot*(h(vec2(line,f))-.3)*.07;",
+    "  float f=floor(t*12.), m=min(res.x,res.y), line=floor(px.y/2.);",
+    "  float grain=h(floor(px/1.5)+fract(t)*91.);",
+    // distance in from the edge, rounded at the corners, wandering slowly like smoke
+    "  vec2 e=min(px,res-px)/(m*.24); vec2 q=1.-clamp(e,0.,1.);",
+    "  float d=1.-length(q);",
+    "  float haze=soft(px/m*7.+vec2(t*.10,-t*.07))*.6+soft(px/m*17.-vec2(t*.16,t*.05))*.4;",
+    "  d+=(haze-.5)*.42*(1.-smoothstep(.55,1.,d));",
+    // each scan line frays a little differently at the ends
+    "  d+=(h(vec2(line,f))-.5)*.10*smoothstep(0.,1.,q.x);",
+    // out-of-focus toward the edges and while fading
+    "  float edge=smoothstep(.02,.72,d);",
+    "  float away=1.-min(edge,smoothstep(0.,1.,fade));",
+    "  float keep=edge*smoothstep(haze*.45,haze*.45+.55,fade);",
+    // static eats into the soft part, so it dissolves instead of just dimming
+    "  keep=clamp(keep+(grain-.5)*1.1*keep*(1.-keep)*2.,0.,1.);",
+    // tape wobble
+    "  vec2 p=uv; p.x+=(h(vec2(floor(px.y/3.),f))-.5)*(.0018+.006*away)+sin(uv.y*9.+t*1.7)*.0007;",
     // colour bleeds sideways, brightness stays sharp
-    "  vec3 a=at(p); vec3 L=vec3(.299,.587,.114); float y=dot(a,L);",
+    "  float r=.022*away*away; vec2 o=vec2(r,r*res.x/res.y);",
+    "  vec3 a=(at(p)*2.+at(p+o*vec2(.7,.7))+at(p+o*vec2(-.7,.7))+at(p+o*vec2(.7,-.7))+at(p-o*vec2(.7,.7))+at(p+vec2(o.x,0.))+at(p-vec2(o.x,0.))+at(p+vec2(0.,o.y))+at(p-vec2(0.,o.y)))/10.;",
+    "  vec3 L=vec3(.299,.587,.114); float y=dot(a,L);",
     "  vec3 b=(at(p+vec2(.005,0.))+at(p+vec2(.010,.001))+at(p-vec2(.003,0.)))/3.;",
     "  vec3 col=y+(b-dot(b,L))*1.12;",
-    "  col.r=mix(col.r,at(p+vec2(.0035,0.)).r,.5); col.b=mix(col.b,at(p-vec2(.0035,0.)).b,.5);",
+    "  float sh=.5*(1.-away);",
+    "  col.r=mix(col.r,at(p+vec2(.0035,0.)).r,sh); col.b=mix(col.b,at(p-vec2(.0035,0.)).b,sh);",
     "  col=mix(col,vec3(.045,.10,.23)+col*.86,.45);",
     "  col*=.93+.07*sin(px.y*3.14159/1.5);",
-    "  float g=h(floor(px/1.5)+fract(t)*91.); col+=(g-.5)*.17;",
-    "  col+=tb*step(.93,h(vec2(floor(px.x/14.),line+f)))*.45;",
+    "  col+=(grain-.5)*(.17+.16*away);",
     "  gl_FragColor=vec4(clamp(col,0.,1.),keep);",
     "}"
   ].join("\n");
@@ -67,7 +70,7 @@
     tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
     [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]
       .forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); });
-    ["res", "vres", "focus", "t", "fade", "block"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    ["res", "vres", "focus", "t", "fade"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
   }
   function plain() { gl = null; hero.classList.add("hero-plain"); }
   if (gl) { try { setup(); } catch (e) { plain(); } } else plain();
@@ -92,7 +95,6 @@
     gl.uniform2f(U.focus, (c.focus || [.5, .4])[0], (c.focus || [.5, .4])[1]);
     gl.uniform1f(U.t, still ? 2 : (now / 1000) % 600);
     gl.uniform1f(U.fade, fade);
-    gl.uniform1f(U.block, Math.max(7, canvas.width / 110));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
