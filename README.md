@@ -5,7 +5,7 @@ A sourced reference site on Patrick J. Buchanan. Plain HTML, CSS and JavaScript 
 ## Files
 
 - `index.html` is the home page. `videos.js` lists its videos and `hero.js` plays them through the VHS filter.
-- `photo.js` pixelates the photo on the home page and makes it glitch now and then.
+- `photo.js` pixelates the photo and book covers on the home page and makes them glitch now and then.
 - `about.html`, `biography.html`, `speeches.html`, `books.html` and `writings.html` are the other pages.
 - `styles.css` is the look of every page. `site.js` adds the film grain and the scroll effect.
 - `images/logo.svg` is the logo in the top bar and `images/icon.svg` is the browser tab icon.

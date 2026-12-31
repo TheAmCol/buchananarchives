@@ -1,8 +1,9 @@
-/* The still photo on the home page: chunky pixels, tape colour, static at the edges,
-   and now and then a few patches slip sideways and snap back.
-   Without WebGL, the ordinary photo shows instead. */
-(function () {
-  var box = document.querySelector(".still"); if (!box) return;
+/* The still pictures on the home page (the photo and the book covers): pixels, tape colour,
+   static at the edges, and now and then a few patches slip sideways and snap back.
+   Works on any <div class="still"><img></div>; add the class "cover" for a book cover.
+   Without WebGL, the ordinary picture shows instead. */
+document.querySelectorAll(".still").forEach(function (box) {
+  var cover = box.classList.contains("cover");
   var img = box.querySelector("img"), canvas = document.createElement("canvas");
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   canvas.setAttribute("aria-hidden", "true");
@@ -11,19 +12,19 @@
 
   var FRAG = [
     "precision highp float;",
-    "uniform sampler2D tex; uniform vec2 res; uniform float t; uniform vec4 patch_[4]; uniform float shift_[4]; uniform float below;",
+    "uniform sampler2D tex; uniform vec2 res; uniform float t; uniform vec4 patch_[4]; uniform float shift_[4]; uniform float below, shade, band; uniform vec2 pad, cells;",
     "float h(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }",
     "float soft(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);",
     "  return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y); }",
     // a little spare room above and to the left, so the fuzz does not eat the rifle
-    "vec3 at(vec2 p){ p=(p-vec2(.05,.09))/vec2(.95,.91);",
-    "  vec2 n=vec2(170.,164.); p=(floor(p*n)+.5)/n;",        // the pixels: lower numbers are chunkier
+    "vec3 at(vec2 p){ p=(p-pad)/(1.-pad);",
+    "  p=(floor(p*cells)+.5)/cells;",
     "  return texture2D(tex, clamp(p,.004,.996)).rgb; }",
     "void main(){",
     "  vec2 px=vec2(gl_FragCoord.x, res.y-gl_FragCoord.y), uv=px/res;",
     "  float m=min(res.x,res.y), f=floor(t*12.), line=floor(px.y/2.);",
     "  float grain=h(floor(px/1.5)+fract(t)*91.);",
-    "  vec2 q=1.-clamp(min(px,res-px)/(m*.17),0.,1.);",
+    "  vec2 q=1.-clamp(min(px,res-px)/(m*band),0.,1.);",
     "  float d=1.-length(q);",
     "  float haze=soft(px/m*7.+vec2(t*.10,-t*.07))*.6+soft(px/m*17.-vec2(t*.16,t*.05))*.4;",
     "  d+=(haze-.5)*.42*(1.-smoothstep(.55,1.,d))+(h(vec2(line,f))-.5)*.10*q.x;",
@@ -38,7 +39,7 @@
     "  c*=.93+.07*sin(px.y*3.14159/1.5); c+=(grain-.5)*.15;",
     // darker where the heading crosses it: the right side, or the foot on phones
     "  float under=mix(smoothstep(.70,.86,uv.x),smoothstep(.76,.92,uv.y),below);",
-    "  c=mix(c,vec3(.043,.114,.259),under*.74);",
+    "  c=mix(c,vec3(.043,.114,.259),under*shade);",
     "  gl_FragColor=vec4(clamp(c,0.,1.),keep);",
     "}"].join("\n");
   var U = {};
@@ -48,7 +49,7 @@
   }
 
   var patches = new Float32Array(16), shifts = new Float32Array(4);
-  var next = 1500, until = 0, step = 0, seen = false, last = 0;
+  var next = rnd(1500, 4000), until = 0, step = 0, seen = false, last = 0;
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function scramble() {
     for (var i = 0; i < 4; i++) {
@@ -64,6 +65,9 @@
   }
   function draw(now) {
     gl.uniform2f(U.res, canvas.width, canvas.height); gl.uniform1f(U.t, calm ? 2 : (now / 1000) % 600);
+    gl.uniform2f(U.cells, cover ? 230 : 170, cover ? 345 : 164);   // the pixels: lower numbers are chunkier
+    gl.uniform2f(U.pad, cover ? 0 : .05, cover ? 0 : .09);
+    gl.uniform1f(U.band, cover ? .075 : .17); gl.uniform1f(U.shade, cover ? 0 : .74);
     gl.uniform1f(U.below, innerWidth <= 640 ? 1 : 0);
     gl.uniform4fv(U.patch, patches); gl.uniform1fv(U.shift, shifts);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -87,7 +91,8 @@
       [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]
         .forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); });
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
-      U = { below: gl.getUniformLocation(pr, "below"), res: gl.getUniformLocation(pr, "res"), t: gl.getUniformLocation(pr, "t"), patch: gl.getUniformLocation(pr, "patch_"), shift: gl.getUniformLocation(pr, "shift_") };
+      ["below", "shade", "band", "pad", "cells"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+      Object.assign(U, { res: gl.getUniformLocation(pr, "res"), t: gl.getUniformLocation(pr, "t"), patch: gl.getUniformLocation(pr, "patch_"), shift: gl.getUniformLocation(pr, "shift_") });
     } catch (e) { return; }              // e.g. page opened straight from disk
     box.appendChild(canvas); box.classList.add("on");
     canvas.addEventListener("webglcontextlost", function () { canvas.remove(); box.classList.remove("on"); seen = false; });
@@ -97,4 +102,4 @@
     requestAnimationFrame(tick);
   }
   if (img.complete && img.naturalWidth) start(); else img.addEventListener("load", start, { once: true });
-})();
+});
