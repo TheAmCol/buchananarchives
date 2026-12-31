@@ -1,11 +1,11 @@
 # The Pat Buchanan Archives
 
-An independent archive on Patrick J. Buchanan. Plain HTML, CSS and JavaScript with no build step: GitHub Pages serves these files as they are.
+An independent archive on Patrick J. Buchanan. Plain HTML, CSS, and JavaScript with no build step: GitHub Pages serves these files as they are.
 
 ## Files
 
 - `index.html` is the home page. `videos.js` lists its videos and `hero.js` plays them through the VHS filter.
-- `photo.js` gives the photo, book covers, logos and stars their VHS look and movement.
+- `photo.js` gives the photo, book covers, logos, and stars their VHS look and movement.
 - `bars.js` plays the convention hall video behind the highlighted section on the home page.
 - `books.js` turns the three books on the home page.
 - `about.html`, `biography.html`, `speeches.html`, `books.html`, `writings.html` and `on-buchanan.html` are the other pages.
@@ -23,7 +23,7 @@ Videos play in order, each glitching into the next, then start over.
 
 Each page loads these with a tag such as `styles.css?v=1a2b3c4d`. Change the tag on every page that uses the file, so browsers fetch the new copy instead of a saved one.
 
-## Adding a speech, book or writing
+## Adding a speech, book, or writing
 
 Copy an `<article>` block on that page, paste it in date order, and change the details.
 
