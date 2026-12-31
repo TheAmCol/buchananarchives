@@ -11,10 +11,10 @@
 */
 window.HERO_VIDEOS = [
   {
-    src: "video/1996-new-hampshire-sound.mp4",
+    src: "video/1996-new-hampshire-speech.mp4",
     poster: "video/1996-new-hampshire.jpg",
     start: 0,
-    end: 29.0,              // the posters go up here and cover his face
+    end: 30.5,              // a moment after the posters go up
     sound: true,
     focus: [0.5, 0.3],
     caption: "Primary night in Manchester, New Hampshire, February 20, 1996"
