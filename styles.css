@@ -108,7 +108,17 @@ sup a:hover{text-decoration:underline}
 .links a{margin-right:1.4rem;display:inline-block;padding:.3rem 0}
 .group{margin:3.5rem 0 1rem;font-size:clamp(1.6rem,3vw,2.3rem)}
 footer{background:var(--deep);border-top:1px solid var(--line);padding:2.5rem var(--gut);font-size:.95rem;color:var(--soft)}
-footer p{max-width:75ch;margin:0 0 .5rem}
+footer p{margin:0}
+.maker{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem;margin-bottom:1.4rem}
+.maker img{width:6.2rem;height:auto;border-radius:3px}
+.maker p{color:#fff;font-weight:600;font-size:1.05rem}
+.social{display:flex;gap:.3rem}
+.social a{display:grid;place-items:center;width:2.75rem;height:2.75rem}
+.social span{width:1.45rem;height:1.45rem;background:rgba(200,205,214,.5);transition:background .2s}
+.social a:hover span,.social a:focus-visible span{background:rgba(235,238,244,.9)}
+.social .x{-webkit-mask:url(images/icon-x.png) center/contain no-repeat;mask:url(images/icon-x.png) center/contain no-repeat}
+.social .substack{-webkit-mask:url(images/icon-substack.png) center/contain no-repeat;mask:url(images/icon-substack.png) center/contain no-repeat}
+.fine{max-width:75ch}
 
 /* VHS film over everything */
 .grain{position:fixed;inset:-200px;z-index:40;pointer-events:none;opacity:.42;mix-blend-mode:overlay;animation:grain .8s steps(1) infinite}
