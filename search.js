@@ -55,9 +55,9 @@
   function update() {
     var q = input.value.trim(), found = search(q);
     clear.hidden = !input.value;
-    status.textContent = found ? (found.length ? found.length + " of " + items.length + " " + noun : "") : "";
-    none.hidden = !found || found.length > 0;
-    if (!none.hidden) none.textContent = "No " + noun + " match “" + q + "”. Try a year, a place, or one word from the title.";
+    status.textContent = found ? found.length + " of " + items.length : "";
+    if (!found || found.length) none.hidden = true;             // otherwise it appears once the list has emptied
+    else none.textContent = "No " + noun + " match “" + q + "”. Try a year, a place, or one word from the title.";
     var leaving = 0;
     items.forEach(function (it) {
       var keep = !found || found.indexOf(it) >= 0;
@@ -67,6 +67,7 @@
   }
 
   function settle(found) {
+    none.hidden = !found || found.length > 0;
     var before = items.map(function (it) { return it.on ? it.el.getBoundingClientRect().top : null; });
     items.forEach(function (it) { if (it.slide) { it.slide.cancel(); it.slide = null; } });
     home.forEach(function (e) { if (!e.classList.contains("entry")) e.hidden = !!found; });         // group headings
