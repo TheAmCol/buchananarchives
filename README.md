@@ -10,6 +10,7 @@ An independent archive on Patrick J. Buchanan. Plain HTML, CSS, and JavaScript w
 - `contents.js` moves the marker in the Biography page's table of contents.
 - `search.js` runs the search box on the list pages.
 - `speech-….html` pages hold the full texts of speeches, linked from `speeches.html` with “Read here.”
+- `player.js` shows C-SPAN’s player on speech pages and starts it at the chosen second.
 - `books.js` turns the seven essential books on the home page.
 - `about.html`, `biography.html`, `speeches.html`, `books.html`, `writings.html` and `on-buchanan.html` are the other pages.
 - `styles.css` is the look of every page. `site.js` adds the film grain and the scroll effect.

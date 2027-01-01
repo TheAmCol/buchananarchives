@@ -131,6 +131,9 @@ sup a:hover{text-decoration:underline}
 .entry .where{color:var(--soft);margin-bottom:.7rem}
 .entry p:last-child{margin-bottom:0}
 .entry.with-cover{grid-template-columns:minmax(6rem,9rem) 13rem minmax(0,1fr);align-items:start}
+.video{position:relative;aspect-ratio:16/9;max-width:68ch;background:#000;border:1px solid var(--line);overflow:hidden;scroll-margin-top:calc(var(--bar) + 1rem)}
+.video>div,.video iframe{position:absolute!important;inset:0;width:100%!important;height:100%!important;border:0}
+.video-note{margin:.6rem 0 2.6rem;color:var(--soft);font-size:.95rem}
 .text h1{font-size:clamp(2rem,5vw,3.6rem);margin:.6rem 0 1rem;max-width:18ch}
 .text .where{color:var(--soft);margin-bottom:2.4rem}
 .text .prose{font-size:1.12rem;line-height:1.75}
