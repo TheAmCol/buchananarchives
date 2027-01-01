@@ -27,7 +27,7 @@ Each page loads these with a tag such as `styles.css?v=1a2b3c4d`. Change the tag
 
 ## Adding a speech, book, or writing
 
-Copy an `<article>` block on that page, paste it in date order, and change the details.
+Copy an `<article>` block on that page, paste it in date order, and change the details. Links to other sites carry `target="_blank" rel="noopener"`, so they open in a new tab.
 
 ## Viewing it on your computer
 
