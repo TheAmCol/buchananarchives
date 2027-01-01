@@ -136,11 +136,11 @@ footer p{margin:0}
 .twined{display:block}
 .twined-words{padding-left:calc(1.5rem + clamp(.9rem,3vw,2.6rem))}
 .twined-hold{position:relative}
-/* About page: a dotted line that drifts slowly downward, beside a solid one that stays still */
+/* About page: a dashed line that drifts slowly downward, beside a solid one that stays still */
 .twine{position:absolute;top:0;bottom:0;left:.35rem;width:13px;overflow:hidden}
-.twine::before{content:"";position:absolute;top:-12px;bottom:0;left:0;width:3px;background:radial-gradient(circle,rgba(255,255,255,.9) 1.1px,transparent 1.5px) 0 0/3px 12px repeat-y;animation:drift 1.8s linear infinite}
+.twine::before{content:"";position:absolute;top:-24px;bottom:0;left:0;width:2px;background:linear-gradient(rgba(255,255,255,.9) 14px,transparent 14px) 0 0/2px 24px repeat-y;animation:drift 3.6s linear infinite}
 .twine::after{content:"";position:absolute;top:0;bottom:0;right:0;width:1px;background:rgba(255,255,255,.85)}
-@keyframes drift{to{transform:translateY(12px)}}
+@keyframes drift{to{transform:translateY(24px)}}
 .twined h1{font-size:clamp(2.5rem,7vw,5rem);letter-spacing:-.02em;margin-bottom:1.3rem}
 .twined .intro{font-size:1.2rem;max-width:62ch;margin-bottom:3rem}
 .twined section:last-child,.twined section:last-child p{margin-bottom:0}
