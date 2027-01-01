@@ -52,7 +52,7 @@
     "  keep=clamp(keep+(grain-.5)*1.1*keep*(1.-keep)*2.,0.,1.);",
     // tape wobble
     "  vec2 p=uv; p.x+=move+(h(vec2(floor(px.y/3.),f))-.5)*(.0018+.006*away)+sin(uv.y*9.+t*1.7)*.0007;",
-    // colour bleeds sideways, brightness stays sharp
+    // color bleeds sideways, brightness stays sharp
     "  float r=.022*away*away; vec2 o=vec2(r,r*res.x/res.y);",
     "  vec3 a=(at(p)*2.+at(p+o*vec2(.7,.7))+at(p+o*vec2(-.7,.7))+at(p+o*vec2(.7,-.7))+at(p-o*vec2(.7,.7))+at(p+vec2(o.x,0.))+at(p-vec2(o.x,0.))+at(p+vec2(0.,o.y))+at(p-vec2(0.,o.y)))/10.;",
     "  vec3 L=vec3(.299,.587,.114); float y=dot(a,L);",

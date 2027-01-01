@@ -1,5 +1,5 @@
 /* About page: two thin white lines beside the text that turn slowly around each other, the turn
-   travelling from top to bottom. */
+   traveling from top to bottom. */
 (function () {
   var c = document.querySelector(".twine"); if (!c) return;
   var x = c.getContext("2d"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
