@@ -2,6 +2,7 @@
 
    <div class="still"><img></div>          the photo: chunky pixels, wide fuzzy edge
    <div class="still cover"><img></div>    a book cover: finer pixels, crisper edge
+   <div class="still print"><img></div>    a photo in the text: fine pixels, slim fuzzy edge
    <span class="still wave"><img></span>   a logo or star: keeps its own shape, and a soft
                                            distortion rolls through it from top to bottom
 
@@ -95,7 +96,7 @@
 
   function Item(box) {
     var o = this; o.box = box; o.img = box.querySelector("img");
-    o.wave = box.classList.contains("wave"); o.cover = box.classList.contains("cover");
+    o.wave = box.classList.contains("wave"); o.cover = box.classList.contains("cover"); o.print = box.classList.contains("print");
     o.seed = Math.random(); o.patches = new Float32Array(16); o.shifts = new Float32Array(4);
     o.next = rnd(1500, 4000); o.until = 0; o.step = 0; o.seen = false; o.ready = false;
     if (o.img.complete && o.img.naturalWidth) o.start(); else o.img.addEventListener("load", function () { o.start(); }, { once: true });
@@ -147,9 +148,9 @@
     gl.viewport(0, 0, w, h); gl.useProgram(p.pr); gl.bindTexture(gl.TEXTURE_2D, o.tex);
     gl.uniform2f(at.res, w, h); gl.uniform1f(at.t, calm ? 2 : (now / 1000) % 600); gl.uniform1f(at.seed, calm ? .19 : o.seed);
     if (!o.wave) {
-      gl.uniform2f(at.cells, o.cover ? 230 : 270, o.cover ? Math.round(230 * h / w) : 180);   // the pixels: lower numbers are chunkier
-      gl.uniform2f(at.pad, o.cover ? 0 : .025, o.cover ? 0 : .045);
-      gl.uniform1f(at.band, o.cover ? .028 : .10); gl.uniform1f(at.shade, o.cover ? 0 : .6);
+      gl.uniform2f(at.cells, o.cover ? 230 : o.print ? Math.round(o.box.clientWidth / 1.7) : 270, o.cover ? Math.round(230 * h / w) : o.print ? Math.round(o.box.clientHeight / 1.7) : 180);   // the pixels: lower numbers are chunkier
+      gl.uniform2f(at.pad, o.cover || o.print ? 0 : .025, o.cover || o.print ? 0 : .045);
+      gl.uniform1f(at.band, o.cover ? .028 : o.print ? .05 : .10); gl.uniform1f(at.shade, o.cover || o.print ? 0 : .6);
       gl.uniform1f(at.below, innerWidth <= 640 ? 1 : 0);
       gl.uniform4fv(at.patch_, o.patches); gl.uniform1fv(at.shift_, o.shifts);
     }

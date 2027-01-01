@@ -111,6 +111,10 @@ a:hover{text-decoration-thickness:4px}
 sup{line-height:0;font-size:.72em}
 sup a{padding:.3em .15em;text-decoration:none;color:var(--soft)}
 sup a:hover{text-decoration:underline}
+.plate{margin:1.6rem 0 1.8rem;max-width:38rem}
+.plate figcaption{margin-top:.5rem;font-size:.95rem;color:var(--soft)}
+.plate.tall{float:right;width:16.5rem;margin:.4rem 0 1.4rem 2rem}
+.prose section{clear:both}
 .refs{font-size:.95rem;color:var(--soft)}
 .refs li{overflow-wrap:anywhere}
 .entry{display:grid;grid-template-columns:minmax(6rem,11rem) minmax(0,1fr);gap:.4rem clamp(1rem,4vw,3.5rem);padding:2rem 0;border-top:1px solid var(--line)}
@@ -188,13 +192,14 @@ body::after{content:"";position:fixed;inset:0;z-index:41;pointer-events:none;bac
 .down[data-rise=fade]{transform:none}
 .down.up{opacity:1;transform:none;transition:opacity .7s ease-out,transform .7s cubic-bezier(.2,.7,.2,1)}
 
-@media (max-width:82rem){
+@media (max-width:86rem){
   :root{--bar:6.4rem;--hx:0px}
   .bar{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding-top:.5rem}
   .bar nav{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 2*var(--gut));margin:0 calc(-1*var(--gut));padding:0 calc(var(--gut) - .7rem);scrollbar-width:none}
 }
 @media (max-width:60rem){
   .cols{grid-template-columns:1fr}.toc{position:static}.toc .here{display:none}
+  .plate.tall{float:none;margin:0 0 1.6rem}
 }
 @media (max-width:40rem){
   .field input::placeholder{font-size:.95rem}
