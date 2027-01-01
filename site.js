@@ -1,4 +1,4 @@
-/* Film grain over every page, and sections that come up as you scroll. */
+/* Film grain over every page, and entries that glitch in as you scroll. */
 (function () {
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var c = document.createElement("canvas"), n = 200; c.width = c.height = n;

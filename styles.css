@@ -204,9 +204,22 @@ footer .fine{max-width:none}
 .grain{position:fixed;inset:-200px;z-index:40;pointer-events:none;opacity:.42;mix-blend-mode:overlay;animation:grain .8s steps(1) infinite}
 body::after{content:"";position:fixed;inset:0;z-index:41;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px)}
 @keyframes grain{0%{transform:translate(0,0)}12%{transform:translate(-70px,40px)}25%{transform:translate(50px,-90px)}37%{transform:translate(-30px,80px)}50%{transform:translate(90px,20px)}62%{transform:translate(-90px,-50px)}75%{transform:translate(30px,60px)}87%{transform:translate(-50px,-20px)}}
-.down{opacity:0;transform:translateY(2.2rem)}
-.down[data-rise=fade]{transform:none}
-.down.up{opacity:1;transform:none;transition:opacity .7s ease-out,transform .7s cubic-bezier(.2,.7,.2,1)}
+main{overflow-x:clip}
+/* Entries glitch in as they scroll into view: torn strips that slip sideways with split color, then lock */
+.down{opacity:0}
+.down.up{opacity:1;animation:tunein .62s steps(1)}
+@keyframes tunein{
+  0%{opacity:0}
+  8%{opacity:.55;clip-path:inset(38% -9% 46% -9%);transform:translateX(-26px) skewX(-14deg);text-shadow:.2em 0 rgba(255,40,60,.9),-.2em 0 rgba(40,170,255,.9)}
+  18%{opacity:.25;clip-path:inset(4% -9% 78% -9%);transform:translateX(18px)}
+  27%{opacity:.8;clip-path:inset(56% -9% 8% -9%);transform:translateX(14px) skewX(9deg);text-shadow:-.16em 0 rgba(255,40,60,.9),.16em 0 rgba(40,170,255,.9)}
+  38%{opacity:.1;clip-path:none;transform:none}
+  46%{opacity:.9;clip-path:inset(0 -9% 34% -9%);transform:translateX(-10px) skewX(-5deg);text-shadow:.12em 0 rgba(255,40,60,.85),-.12em 0 rgba(40,170,255,.85)}
+  58%{opacity:.6;clip-path:inset(22% -9% 0 -9%);transform:translateX(7px)}
+  68%{opacity:1;clip-path:none;transform:translateX(-4px) skewX(2deg);text-shadow:.07em 0 rgba(255,40,60,.8),-.07em 0 rgba(40,170,255,.8)}
+  80%{opacity:.75;transform:translateX(3px);text-shadow:-.04em 0 rgba(255,40,60,.7),.04em 0 rgba(40,170,255,.7)}
+  90%,100%{opacity:1;clip-path:none;transform:none;text-shadow:none}
+}
 
 @media (max-width:86rem){
   :root{--bar:6.4rem;--hx:0px}
