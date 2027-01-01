@@ -113,6 +113,7 @@ sup a{padding:.3em .15em;text-decoration:none;color:var(--soft)}
 sup a:hover{text-decoration:underline}
 .plate{margin:1.6rem 0 1.8rem;max-width:38rem}
 .plate figcaption{margin-top:.5rem;font-size:.95rem;color:var(--soft)}
+.plate.wide{max-width:46rem}
 .plate.tall{float:right;width:16.5rem;margin:.4rem 0 1.4rem 2rem}
 .prose section{clear:both}
 .refs{font-size:.95rem;color:var(--soft)}
