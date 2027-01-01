@@ -63,15 +63,21 @@ a:hover{text-decoration-thickness:4px}
 .cover img{-webkit-mask:none;mask:none}
 .carousel{text-align:center}
 .reading h2{text-align:center}
-.stage{--w:min(27vw,21rem);position:relative;display:flex;justify-content:center;gap:1.5rem}
+.stage{--w:min(20vw,17.5rem);position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem}
 .book{display:block;width:var(--w);padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
 .book .still{display:block}
-.live .stage{display:block;height:calc(var(--w)*1.5);overflow:visible}
-.live .book{position:absolute;left:50%;top:0;margin-left:calc(var(--w)/-2);transition:transform .9s cubic-bezier(.45,.05,.2,1),filter .9s}
-.live .book[data-place=front]{z-index:3;transform:none;filter:brightness(1.08)}
-.live .book[data-place=left]{z-index:1;transform:translateX(calc(var(--w)*var(--out,-1.16))) scale(.8);filter:brightness(.42)}
-.live .book[data-place=right]{z-index:1;transform:translateX(calc(var(--w)*var(--outr,1.16))) scale(.8);filter:brightness(.42)}
-.live .book:not([data-place=front]):hover{filter:brightness(.65)}
+.live .stage{display:block;height:calc(var(--w)*1.63);overflow:visible}
+.live .book{--x:0;--s:1;--b:1.08;position:absolute;left:50%;bottom:0;margin-left:calc(var(--w)/-2);z-index:1;transform:translateX(calc(var(--w)*var(--x))) scale(var(--s));filter:brightness(var(--b));transition:transform .9s cubic-bezier(.45,.05,.2,1),filter .9s}
+.live .book[data-place="0"]{z-index:4}
+.live .book[data-place="1"]{--x:.92;--s:.72;--b:.55;z-index:3}
+.live .book[data-place="-1"]{--x:-.92;--s:.72;--b:.55;z-index:3}
+.live .book[data-place="2"]{--x:1.58;--s:.51;--b:.42;z-index:2}
+.live .book[data-place="-2"]{--x:-1.58;--s:.51;--b:.42;z-index:2}
+.live .book[data-place="3"]{--x:2.06;--s:.36;--b:.34}
+.live .book[data-place="-3"]{--x:-2.06;--s:.36;--b:.34}
+.live .book:not([data-place="0"]):hover{--b:.8}
+.live .book.hop{transition:none;animation:arrive .9s both}
+@keyframes arrive{0%,35%{opacity:0}100%{opacity:1}}
 .turn{display:none;justify-content:center;gap:.6rem;margin:1.2rem 0 .4rem}
 .live .turn{display:flex}
 .turn button{width:3rem;height:3rem;display:grid;place-items:center;background:none;border:0;color:#fff;cursor:pointer}
@@ -183,7 +189,6 @@ footer .fine{max-width:none}
 .twined h1{font-size:clamp(2.5rem,7vw,5rem);letter-spacing:-.02em;margin-bottom:1.3rem}
 .twined-words{box-sizing:border-box;max-width:calc(80ch + 1.5rem + clamp(.9rem,3vw,2.6rem))}
 .twined .prose p{max-width:none}
-.twined .intro,.prose p{text-align:justify}
 .cols .prose{max-width:68ch}
 .twined .intro{font-size:1.2rem;max-width:none;margin-bottom:3rem}
 .twined section:last-child,.twined section:last-child p{margin-bottom:0}
@@ -206,16 +211,17 @@ body::after{content:"";position:fixed;inset:0;z-index:41;pointer-events:none;bac
   .plate.tall{float:none;margin:0 0 1.6rem}
 }
 @media (max-width:40rem){
-  .twined .intro,.prose p{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:8 4 4}
   .field input::placeholder{font-size:.95rem}
   :root{--bar:8.8rem}.brand{font-size:clamp(.8rem,4.2vw,1.15rem);gap:.6rem}.lede h1{font-size:clamp(1.3rem,7.3vw,3rem)}.brand .still{width:4.05rem;height:2.7rem}.bar{position:relative}.bar nav{flex-wrap:wrap;gap:0;padding:0 calc(var(--gut) - .45rem)}.bar nav a{padding:.6rem .45rem;font-size:clamp(.7rem,3.45vw,.92rem)}
   .doors a,.entry,.entry.with-cover,.lede{grid-template-columns:1fr}
   .doors a{align-content:center}.doors .crowd{left:calc(-1*var(--gut));width:calc(100% + 2*var(--gut))}
   .entry.with-cover{gap:1.1rem}.with-cover .cover{width:12rem}
-  .stage{--w:34vw;--out:-.95;--outr:.95}
+  .stage{--w:42vw}
+  .live .book[data-place="1"]{--x:.84;--s:.58}.live .book[data-place="-1"]{--x:-.84;--s:.58}
+  .live .book[data-place="2"],.live .book[data-place="3"]{--x:.84;--s:.4;visibility:hidden}.live .book[data-place="-2"],.live .book[data-place="-3"]{--x:-.84;--s:.4;visibility:hidden}
   .lede{padding-left:var(--gut)}
   .lede .still{margin:0 -.6rem}.words{margin:-2.4rem 0 0}.lede p{margin-left:0}
     .hero-foot{font-size:.82rem}.hero-toggle{font-size:.86rem}.hero-foot .more{display:none}
 }
-@media (prefers-reduced-motion:reduce){.twine::before{animation:none}.live .book,.live .note,.toc .here.ready{transition:none}.essential b{animation:none}html{scroll-behavior:auto}.grain{animation:none}}
+@media (prefers-reduced-motion:reduce){.twine::before{animation:none}.live .book,.live .note,.toc .here.ready{transition:none}.live .book.hop{animation:none}.essential b{animation:none}html{scroll-behavior:auto}.grain{animation:none}}
 @media print{.grain,body::after,.bar nav{display:none}body{background:#fff;color:#000}}

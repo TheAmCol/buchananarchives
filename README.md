@@ -9,7 +9,7 @@ An independent archive on Patrick J. Buchanan. Plain HTML, CSS, and JavaScript w
 - `bars.js` plays the convention hall video behind the highlighted section on the home page.
 - `contents.js` moves the marker in the Biography page's table of contents.
 - `search.js` runs the search box on the list pages.
-- `books.js` turns the three books on the home page.
+- `books.js` turns the seven essential books on the home page.
 - `about.html`, `biography.html`, `speeches.html`, `books.html`, `writings.html` and `on-buchanan.html` are the other pages.
 - `styles.css` is the look of every page. `site.js` adds the film grain and the scroll effect.
 - `images/logo.svg` is the logo in the top bar and `images/icon.svg` is the browser tab icon.

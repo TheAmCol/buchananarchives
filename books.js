@@ -4,13 +4,16 @@
   var EVERY = 15000;
   var root = document.querySelector(".carousel"); if (!root) return;
   var books = [].slice.call(root.querySelectorAll(".book")), notes = [].slice.call(root.querySelectorAll(".note"));
-  var n = books.length, front = 1, timer = 0, visible = true, held = false;
+  var n = books.length, front = n >> 1, timer = 0, visible = true, held = false;
 
   function show(k, byHand) {
     front = (k + n) % n;
     books.forEach(function (b, i) {
-      var place = (i - front + n) % n;                // 0 front, 1 right, 2 left
-      b.dataset.place = ["front", "right", "left"][place];
+      var place = (i - front + n) % n, was = +b.dataset.place;   // 0 front, then 1, 2, 3 to the right and -1, -2, -3 to the left
+      if (place > n / 2) place -= n;
+      b.classList.remove("hop");
+      if (Math.abs(place - was) > n / 2) { void b.offsetWidth; b.classList.add("hop"); }   // going round the back: fade in at the other end
+      b.dataset.place = place;
       b.setAttribute("aria-label", place ? "Bring to front: " + b.dataset.title : b.dataset.title + ", in front. Show the next book");
     });
     notes.forEach(function (t, i) { t.classList.toggle("on", i === front); });
