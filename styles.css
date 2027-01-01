@@ -181,8 +181,11 @@ footer .fine{max-width:none}
 .twine::after{content:"";position:absolute;top:0;bottom:0;right:0;width:1px;background:rgba(255,255,255,.85)}
 @keyframes drift{to{transform:translateY(24px)}}
 .twined h1{font-size:clamp(2.5rem,7vw,5rem);letter-spacing:-.02em;margin-bottom:1.3rem}
-.twined .prose p{max-width:80ch;text-wrap:pretty}
-.twined .intro{font-size:1.2rem;max-width:62ch;margin-bottom:3rem}
+.twined-words{box-sizing:border-box;max-width:calc(80ch + 1.5rem + clamp(.9rem,3vw,2.6rem))}
+.twined .prose p{max-width:none}
+.twined .intro,.prose p{text-align:justify}
+.cols .prose{max-width:68ch}
+.twined .intro{font-size:1.2rem;max-width:none;margin-bottom:3rem}
 .twined section:last-child,.twined section:last-child p{margin-bottom:0}
 
 /* VHS film over everything */
@@ -203,6 +206,7 @@ body::after{content:"";position:fixed;inset:0;z-index:41;pointer-events:none;bac
   .plate.tall{float:none;margin:0 0 1.6rem}
 }
 @media (max-width:40rem){
+  .twined .intro,.prose p{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:8 4 4}
   .field input::placeholder{font-size:.95rem}
   :root{--bar:8.8rem}.brand{font-size:clamp(.8rem,4.2vw,1.15rem);gap:.6rem}.lede h1{font-size:clamp(1.3rem,7.3vw,3rem)}.brand .still{width:4.05rem;height:2.7rem}.bar{position:relative}.bar nav{flex-wrap:wrap;gap:0;padding:0 calc(var(--gut) - .45rem)}.bar nav a{padding:.6rem .45rem;font-size:clamp(.7rem,3.45vw,.92rem)}
   .doors a,.entry,.entry.with-cover,.lede{grid-template-columns:1fr}
