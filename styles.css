@@ -136,7 +136,11 @@ footer p{margin:0}
 .twined{display:block}
 .twined-words{padding-left:calc(1.5rem + clamp(.9rem,3vw,2.6rem))}
 .twined-hold{position:relative}
-.twine{position:absolute;top:0;left:0;width:1.5rem;height:100%}
+/* About page: a dotted line that drifts slowly downward, beside a solid one that stays still */
+.twine{position:absolute;top:0;bottom:0;left:.35rem;width:13px;overflow:hidden}
+.twine::before{content:"";position:absolute;top:-12px;bottom:0;left:0;width:3px;background:radial-gradient(circle,rgba(255,255,255,.9) 1.1px,transparent 1.5px) 0 0/3px 12px repeat-y;animation:drift 1.8s linear infinite}
+.twine::after{content:"";position:absolute;top:0;bottom:0;right:0;width:1px;background:rgba(255,255,255,.85)}
+@keyframes drift{to{transform:translateY(12px)}}
 .twined h1{font-size:clamp(2.5rem,7vw,5rem);letter-spacing:-.02em;margin-bottom:1.3rem}
 .twined .intro{font-size:1.2rem;max-width:62ch;margin-bottom:3rem}
 .twined section:last-child,.twined section:last-child p{margin-bottom:0}
@@ -165,5 +169,5 @@ body::after{content:"";position:fixed;inset:0;z-index:41;pointer-events:none;bac
   .lede .still{margin:0 -.6rem}.words{margin:-2.4rem 0 0}.lede p{margin-left:0}
     .hero-foot{font-size:.82rem}.hero-toggle{font-size:.86rem}.hero-foot .more{display:none}
 }
-@media (prefers-reduced-motion:reduce){.live .book,.live .note{transition:none}.essential b{animation:none}html{scroll-behavior:auto}.grain{animation:none}}
+@media (prefers-reduced-motion:reduce){.twine::before{animation:none}.live .book,.live .note{transition:none}.essential b{animation:none}html{scroll-behavior:auto}.grain{animation:none}}
 @media print{.grain,body::after,.bar nav{display:none}body{background:#fff;color:#000}}
