@@ -119,6 +119,36 @@ sup a:hover{text-decoration:underline}
 .entry.with-cover{grid-template-columns:minmax(6rem,9rem) 13rem minmax(0,1fr);align-items:start}
 .links a{margin-right:1.4rem;display:inline-block;padding:.3rem 0}
 .group{margin:3.5rem 0 1rem;font-size:clamp(1.6rem,3vw,2.3rem)}
+/* search box */
+.finder{margin:0 0 2.2rem;max-width:36rem}
+.finder label{display:block;font-weight:600;margin-bottom:.4rem}
+.field{display:flex;align-items:center;gap:.7rem;padding:0 .9rem;background:var(--deep);border:1px solid var(--line);border-bottom:3px solid #fff}
+.field:focus-within{border-color:#fff #fff var(--red)}
+.field svg{flex:none}
+.field input{flex:1;min-width:0;height:3.2rem;border:0;background:none;color:#fff;font:400 1.1rem "Libre Franklin",Arial,sans-serif;outline:none}
+.field input::placeholder{color:#a9b7d3;opacity:1}
+.field button{display:grid;place-items:center;width:2.75rem;height:2.75rem;margin-right:-.7rem;padding:0;border:0;background:none;color:#fff;cursor:pointer}
+.field button[hidden],.finder[hidden],.entry[hidden],.group[hidden]{display:none}
+.found,.none{margin:.6rem 0 0;color:var(--soft)}
+.found:empty{display:none}
+.glitch-out{pointer-events:none;animation:glitchout .4s steps(1) forwards}
+.glitch-in{animation:glitchin .36s steps(1)}
+@keyframes glitchout{
+0%{transform:none;clip-path:none;text-shadow:.06em 0 #ff283c,-.06em 0 #28aaff}
+14%{transform:translateX(-14px);clip-path:inset(0 0 38% 0)}
+28%{transform:translateX(22px) skewX(-5deg);clip-path:inset(30% 0 8% 0);text-shadow:.16em 0 #ff283c,-.16em 0 #28aaff}
+42%{transform:translateX(-30px);clip-path:inset(12% 0 55% 0);opacity:.8}
+56%{transform:translateX(38px) skewX(7deg);clip-path:inset(58% 0 14% 0);opacity:.65}
+70%{transform:translateX(-12px);clip-path:inset(44% 0 40% 0);opacity:.5}
+84%{transform:translateX(50px);clip-path:inset(70% 0 20% 0);opacity:.35}
+100%{opacity:0;clip-path:inset(50% 0 50% 0)}}
+@keyframes glitchin{
+0%{transform:translateX(34px);clip-path:inset(60% 0 15% 0);opacity:.4;text-shadow:.16em 0 #ff283c,-.16em 0 #28aaff}
+25%{transform:translateX(-22px) skewX(4deg);clip-path:inset(10% 0 50% 0);opacity:.6}
+50%{transform:translateX(12px);clip-path:inset(25% 0 5% 0);opacity:.85}
+75%{transform:translateX(-5px);clip-path:none;opacity:1;text-shadow:.06em 0 #ff283c,-.06em 0 #28aaff}
+100%{transform:none}}
+
 footer{background:var(--deep);border-top:1px solid var(--line);padding:2.5rem var(--gut);font-size:.95rem;color:var(--soft)}
 footer p{margin:0}
 .maker{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem;margin-bottom:1.4rem}
