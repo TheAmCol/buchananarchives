@@ -131,6 +131,8 @@ sup a:hover{text-decoration:underline}
 .entry .where{color:var(--soft);margin-bottom:.7rem}
 .entry p:last-child{margin-bottom:0}
 /* stills on the speeches list: the picture sits behind, the date overlaps its top edge */
+.links a:has(+.host){margin-right:2rem}
+.host{display:inline-block;font-size:.95rem;color:var(--soft)}
 .shots .entry{grid-template-columns:minmax(6rem,14rem) minmax(0,1fr)}
 .on-shot span{position:relative;z-index:2;display:block;text-shadow:0 0 .2em var(--navy,#0b1d42),0 0 .5em #0b1d42,0 1px 2px #0b1d42}
 .on-shot span small{color:#fff}
