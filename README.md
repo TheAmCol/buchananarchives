@@ -14,6 +14,7 @@ An independent archive on Patrick J. Buchanan. Plain HTML, CSS, and JavaScript w
 - `tape.js` plays the speech videos kept in `video/` and highlights each word as it is spoken, using the times in the `.json` file beside each video.
 - `player.js` shows C-SPAN’s player on speech pages and starts it at the chosen second.
 - `books.js` turns the seven essential books on the home page.
+- `book-….html` are the pages for each book.
 - `about.html`, `biography.html`, `speeches.html`, `books.html`, `writings.html` and `on-buchanan.html` are the other pages.
 - `styles.css` is the look of every page. `site.js` adds the film grain and the scroll effect.
 - `images/logo.svg` is the logo in the top bar and `images/icon.svg` is the browser tab icon.

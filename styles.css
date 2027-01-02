@@ -287,3 +287,26 @@ main{overflow-x:clip}
 }
 @media (prefers-reduced-motion:reduce){.twine::before{animation:none}.live .book,.live .note,.toc .here.ready{transition:none}.live .book.hop{animation:none}.essential b{animation:none}html{scroll-behavior:auto}.grain{animation:none}}
 @media print{.grain,body::after,.bar nav{display:none}body{background:#fff;color:#000}}
+
+/* book pages */
+.bk{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start;margin-top:1.4rem}
+.bk h1{font-size:clamp(2.3rem,5.4vw,4.6rem);line-height:1.02;margin:0 0 1rem}
+.bk .sub{font:600 clamp(1.15rem,1.8vw,1.5rem)/1.35 Besley,Georgia,serif;color:var(--soft);max-width:34ch;margin-bottom:1rem}
+.bk .where{margin-bottom:1.8rem}.bk-main>p{max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:1rem 2.8rem;margin:2rem 0;padding:1rem 0;border:solid var(--line);border-width:1px 0;max-width:62ch}
+.facts dt{font-size:.92rem;color:var(--soft)}.facts dd{margin:0;font-weight:600}
+.go{display:flex;flex-wrap:wrap;gap:.9rem}
+.go a{padding:.8rem 1.35rem;border:2px solid #fff;text-decoration:none;font-weight:600}.go a:hover{background:#fff;color:var(--navy)}
+.go .main{background:var(--red);border-color:var(--red)}.go .main:hover{border-color:#fff}
+.chap{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:1rem clamp(2rem,5vw,5rem);margin-top:clamp(3rem,6vw,5rem)}
+.chap h2{font-size:clamp(1.6rem,3vw,2.3rem)}
+.chap ol,.chap ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:46rem}
+.chap li{display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;column-gap:.2rem;padding:.72rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.chap ol li span:nth-child(2){font:700 1.15rem/1.35 Besley,Georgia,serif}.chap .p{padding-left:.8rem}.chap .n,.chap .p,.rel span{color:var(--soft)}
+.chap .rel li{grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1.5rem}
+.pn{display:flex;justify-content:space-between;gap:2rem;margin-top:clamp(3rem,6vw,5rem);padding-top:1.4rem;border-top:3px solid var(--red)}
+.pn a{font:800 1.2rem/1.3 Besley,Georgia,serif;text-decoration:none}.pn a:last-child{text-align:right}.pn small{display:block;font:500 .92rem/1.5 "Libre Franklin",Arial,sans-serif;color:var(--soft)}.pn a:hover{text-decoration:underline;text-decoration-color:var(--red)}
+@media(max-width:760px){.bk,.chap{grid-template-columns:1fr}.bk .cover{width:13.5rem}.chap .rel li{grid-template-columns:1fr}}
+.chap .part{display:block;padding-top:1.7rem;color:var(--soft);font-weight:600}.chap ol .part:first-child{padding-top:.72rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.to-book{display:block}.entry h3 a{text-decoration:none}.entry h3 a:hover{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:.15em}
