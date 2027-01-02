@@ -164,6 +164,12 @@ sup a:hover{text-decoration:underline}
 .text h1{font-size:clamp(2rem,5vw,3.6rem);margin:.6rem 0 1rem;max-width:18ch}
 .text .where{color:var(--soft);margin-bottom:2.4rem}
 .text .prose{font-size:1.12rem;line-height:1.75}
+.text .who{max-width:62ch;margin:0 0 1.8rem}
+.jump{max-width:66ch;margin-bottom:2.8rem;padding:1.1rem 0;border:solid var(--line);border-width:1px 0}
+.jump h2{font-size:1.25rem;margin-bottom:.5rem}.jump ol{margin:0;padding-left:1.3rem}.jump li{margin:.2rem 0}
+.prose .says{margin-bottom:1.9rem;clear:none;padding-left:1.3rem;border-left:3px solid transparent;scroll-margin-top:calc(var(--bar) + 3.5rem)}
+.says h2{font-size:1.1rem;margin-bottom:.25rem}.says p{margin:0 0 .8em}
+.says:not(.his) p{color:var(--soft)}.says.his{border-left-color:var(--red)}.says.his h2{font-size:1.35rem}
 .text .back{margin:0}.text .credit{margin:2.2rem 0;color:var(--soft)}.back a{margin-right:1.6rem}
 .links a{margin-right:1.4rem;display:inline-block;padding:.3rem 0}
 .group{margin:3.5rem 0 1rem;font-size:clamp(1.6rem,3vw,2.3rem)}
