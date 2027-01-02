@@ -8,7 +8,7 @@ An independent archive on Patrick J. Buchanan. Plain HTML, CSS, and JavaScript w
 - `photo.js` gives the photo, book covers, logos, and stars their VHS look and movement.
 - `bars.js` plays the convention hall video behind the highlighted section on the home page.
 - `contents.js` moves the marker in the Biography page's table of contents.
-- `tabs.js` runs the tabs on the Speeches and Other Writings and Appearances pages. Each heading and entry there carries `data-tab` and `data-sub`.
+- `tabs.js` runs the tabs on the Speeches, Other Writings and Appearances, and On Buchanan pages. Each heading and entry there carries `data-tab` and `data-sub`.
 - `search.js` runs the search box on the list pages.
 - `speech-….html` and `writing-….html` pages hold full texts, linked from `speeches.html` and `writings.html` with “Read here” or “Read & watch here.”
 - `tape.js` plays the speech videos kept in `video/` and highlights each word as it is spoken, using the times in the `.json` file beside each video.

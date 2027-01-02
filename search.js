@@ -1,4 +1,6 @@
-/* The search box on the Speeches, Authored Books, Other Writings, and On Buchanan pages.
+/* On pages with tabs it looks only in the open tab (see tabs.js).
+
+   The search box on the Speeches, Authored Books, Other Writings, and On Buchanan pages.
    It looks at each entry's title, date, and place or publisher. If nothing matches there, it tries the
    descriptions. Entries that do not match glitch out; the rest slide up, best match first. */
 (function () {
@@ -43,10 +45,11 @@
     }
     return s;
   }
-  function search(q) {
+  function here(it) { return !it.el.classList.contains("off"); }          // in the open tab
+  function search(q, all) {
     var ts = words(q); if (!ts.length) return null;
     function run(deep) {
-      return items.map(function (it, i) { return { it: it, s: score(it, ts, deep), i: i }; })
+      return items.map(function (it, i) { return { it: it, s: all || here(it) ? score(it, ts, deep) : 0, i: i }; })
         .filter(function (r) { return r.s; }).sort(function (a, b) { return b.s - a.s || a.i - b.i; }).map(function (r) { return r.it; });
     }
     var found = run(false); return found.length ? found : run(true);
@@ -55,11 +58,19 @@
   function update() {
     var q = input.value.trim(), found = search(q);
     clear.hidden = !input.value;
-    status.textContent = found ? found.length + " of " + items.length : "";
+    status.textContent = found ? found.length + " of " + items.filter(here).length : "";
     if (!found || found.length) none.hidden = true;             // otherwise it appears once the list has emptied
-    else none.textContent = "No " + noun + " match “" + q + "”. Try a year, a place, or one word from the title.";
+    else {
+      var other = search(q, true).length;
+      none.textContent = "No " + (box.dataset.noun || noun).replace(/^all /, "") + " match “" + q + "”. " + (other ? "" : "Try a year, a place, or one word from the title.");
+      if (other) {
+        var b = document.createElement("button"); b.type = "button"; b.textContent = other === 1 ? "Show the 1 match in another tab" : "Show the " + other + " matches in other tabs";
+        b.onclick = function () { list.dispatchEvent(new Event("searchall")); input.focus(); }; none.appendChild(b);
+      }
+    }
     var leaving = 0;
     items.forEach(function (it) {
+      if (!here(it)) return;
       var keep = !found || found.indexOf(it) >= 0;
       if (it.on && !keep && !calm) { it.el.classList.add("glitch-out"); leaving++; } else it.el.classList.remove("glitch-out");
     });
@@ -70,7 +81,6 @@
     none.hidden = !found || found.length > 0;
     var before = items.map(function (it) { return it.on && it.el.offsetParent ? it.el.getBoundingClientRect().top : null; });
     items.forEach(function (it) { if (it.slide) { it.slide.cancel(); it.slide = null; } });
-    list.classList.toggle("searching", !!found);                // a search looks through every tab
     home.forEach(function (e) { if (!e.classList.contains("entry")) e.hidden = !!found; });         // group headings
     (found ? found.map(function (it) { return it.el; }).concat(home.filter(function (e) { return !found.some(function (it) { return it.el === e; }); })) : home)
       .forEach(function (e) { list.appendChild(e); });
@@ -79,7 +89,7 @@
     });
     if (calm) return;
     items.forEach(function (it, i) {
-      if (!it.on) return;
+      if (!it.on || !here(it)) return;
       it.el.classList.remove("glitch-in");
       if (before[i] === null) { void it.el.offsetWidth; it.el.classList.add("glitch-in"); return; }
       var d = before[i] - it.el.getBoundingClientRect().top, far = innerHeight * 1.1;
@@ -89,6 +99,7 @@
     });
   }
 
+  list.addEventListener("tabchange", update);
   box.hidden = false;
   input.addEventListener("input", function () {
     items.forEach(function (it) { it.el.classList.remove("down", "up"); });      // the scroll effect would fight the slide
