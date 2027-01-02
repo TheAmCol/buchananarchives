@@ -17,11 +17,11 @@
       [].forEach.call(s.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b.dataset.sub === sub); });
     });
     parts.forEach(function (e) {
-      var on = (tab === "all" || e.dataset.tab === tab) && (!sub || e.dataset.sub === sub), was = !e.classList.contains("off");
+      var on = (tab === "all" || e.dataset.tab === tab) && (!sub || e.dataset.sub === sub);
       e.classList.toggle("off", !on);
       if (!animate || !on) return;
       e.classList.remove("down", "up", "glitch-in");
-      if (!was && !calm) { void e.offsetWidth; e.classList.add("glitch-in"); }
+      if (!calm) { void e.offsetWidth; e.classList.add("glitch-in"); }
     });
   }
   function name() {          // tell the search box where it is looking
