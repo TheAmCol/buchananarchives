@@ -19,8 +19,8 @@ a:hover{text-decoration-thickness:4px}
 .bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:.4rem 2rem;min-height:var(--bar);padding:0 var(--gut);background:var(--deep);border-bottom:3px solid var(--red)}
 .brand{display:flex;align-items:center;gap:.8rem;font:800 1.3rem/1 Besley,Georgia,serif;text-decoration:none;white-space:nowrap}
 .brand .still{display:block;width:4.8rem;height:3.2rem;flex:none}
-.bar nav{display:flex;flex-wrap:wrap;gap:0 .2rem}
-.bar nav a{padding:.75rem .7rem;font-weight:600;font-size:.98rem;text-decoration:none;white-space:nowrap}
+.bar nav{display:flex;flex-wrap:wrap;gap:0}
+.bar nav a{padding:.75rem clamp(.5rem,calc(3vw - 2.1rem),.8rem);font-weight:600;font-size:.98rem;text-decoration:none;white-space:nowrap}
 .bar nav a:hover,.bar nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:.4em}
 
 /* home: the video */
@@ -159,6 +159,12 @@ sup a:hover{text-decoration:underline}
 .links a{margin-right:1.4rem;display:inline-block;padding:.3rem 0}
 .group{margin:3.5rem 0 1rem;font-size:clamp(1.6rem,3vw,2.3rem)}
 /* search box */
+.tabs{margin:0 0 1.6rem}.tabs[hidden],.tabs-sub[hidden],.list:not(.searching)>.off{display:none}
+.tabs div{display:flex;flex-wrap:wrap;gap:.2rem 1.9rem}
+.tabs-top{border-bottom:1px solid var(--line)}
+.tabs button{font:800 1.3rem/1.2 Besley,Georgia,serif;color:var(--soft);background:none;border:0;border-bottom:4px solid transparent;padding:.7rem 0 .55rem;margin-bottom:-1px;cursor:pointer;min-height:2.75rem}
+.tabs button:hover{color:#fff}.tabs button[aria-pressed=true]{color:#fff;border-color:var(--red)}
+.tabs-sub{margin-top:.5rem}.tabs-sub button{font:600 1.02rem "Libre Franklin",Arial,sans-serif;border-bottom-width:2px;padding:.55rem 0 .35rem}
 .finder{margin:0 0 2.2rem;max-width:36rem}
 .finder label{display:block;font-weight:600;margin-bottom:.4rem}
 .field{display:flex;align-items:center;gap:.7rem;padding:0 .9rem;background:var(--deep);border:1px solid var(--line);border-bottom:3px solid #fff}
@@ -243,12 +249,14 @@ main{overflow-x:clip}
   :root{--bar:6.4rem;--hx:0px}
   .bar{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding-top:.5rem}
   .bar nav{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 2*var(--gut));margin:0 calc(-1*var(--gut));padding:0 calc(var(--gut) - .7rem);scrollbar-width:none}
+  .bar nav a{padding:.75rem .7rem}
 }
 @media (max-width:60rem){
   .cols{grid-template-columns:1fr}.toc{position:static}.toc .here{display:none}
   .plate.tall{float:none;margin:0 0 1.6rem}
 }
 @media (max-width:40rem){
+  .bar nav .wide{display:none}.tabs div{gap:.1rem 1.2rem}.tabs button{font-size:1.08rem}.tabs-sub button{font-size:.95rem}
   .field input::placeholder{font-size:.95rem}
   :root{--bar:8.8rem}.brand{font-size:clamp(.8rem,4.2vw,1.15rem);gap:.6rem}.lede h1{font-size:clamp(1.3rem,7.3vw,3rem)}.brand .still{width:4.05rem;height:2.7rem}.bar{position:relative}.bar nav{flex-wrap:wrap;gap:0;padding:0 calc(var(--gut) - .45rem)}.bar nav a{padding:.6rem .45rem;font-size:clamp(.7rem,3.45vw,.92rem)}
   .doors a,.entry,.entry.with-cover,.lede{grid-template-columns:1fr}

@@ -68,8 +68,9 @@
 
   function settle(found) {
     none.hidden = !found || found.length > 0;
-    var before = items.map(function (it) { return it.on ? it.el.getBoundingClientRect().top : null; });
+    var before = items.map(function (it) { return it.on && it.el.offsetParent ? it.el.getBoundingClientRect().top : null; });
     items.forEach(function (it) { if (it.slide) { it.slide.cancel(); it.slide = null; } });
+    list.classList.toggle("searching", !!found);                // a search looks through every tab
     home.forEach(function (e) { if (!e.classList.contains("entry")) e.hidden = !!found; });         // group headings
     (found ? found.map(function (it) { return it.el; }).concat(home.filter(function (e) { return !found.some(function (it) { return it.el === e; }); })) : home)
       .forEach(function (e) { list.appendChild(e); });
